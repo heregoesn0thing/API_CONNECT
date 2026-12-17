@@ -48,8 +48,13 @@ app.post('/api/exercises', async (req, res, next) => {
 
     const id = randomBytes(32).toString('hex');
     const result = await pool.query(
-      `INSERT INTO exercises (id, text)
-       VALUES ($1, $2)
+      `INSERT INTO exercises (id, text, slot)
+       VALUES ($1, $2, 1)
+       ON CONFLICT (slot) DO UPDATE
+       SET id = EXCLUDED.id,
+           text = EXCLUDED.text,
+           created_at = CURRENT_TIMESTAMP,
+           expires_at = CURRENT_TIMESTAMP + INTERVAL '1 hour'
        RETURNING expires_at AS "expiresAt"`,
       [id, text],
     );
