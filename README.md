@@ -41,7 +41,7 @@ El comando usa `DATABASE_URL` configurada para el servicio.
 
 ### Desde tu computadora
 
-Instala las dependencias del proyecto y define temporalmente `DATABASE_URL` con la **External Database URL** copiada de Render → base de datos → **Connect**. En PowerShell:
+Instala las dependencias del proyecto y define temporalmente `DATABASE_URL` con la **External Database URL** copiada de Render → base de datos → **Connect**. El comando habilita TLS automáticamente para el host externo de Render. En PowerShell:
 
 ```powershell
 npm install

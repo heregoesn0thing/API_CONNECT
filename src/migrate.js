@@ -11,7 +11,12 @@ if (!databaseUrl) {
 
 const schemaPath = new URL('../db/schema.sql', import.meta.url);
 const migration = await readFile(fileURLToPath(schemaPath), 'utf8');
-const client = new Client({ connectionString: databaseUrl });
+const databaseHost = new URL(databaseUrl).hostname;
+const usesRenderExternalHost = databaseHost.endsWith('.render.com');
+const client = new Client({
+  connectionString: databaseUrl,
+  ...(usesRenderExternalHost ? { ssl: { rejectUnauthorized: false } } : {}),
+});
 
 try {
   await client.connect();
