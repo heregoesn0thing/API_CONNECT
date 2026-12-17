@@ -17,6 +17,7 @@ if (!databaseUrl) {
   throw new Error('Falta la variable de entorno DATABASE_URL.');
 }
 
+// Render services should use the database's internal URL in the same region.
 const pool = new Pool({ connectionString: databaseUrl });
 
 
@@ -113,7 +114,11 @@ app.use((error, _req, res, _next) => {
     return res.status(400).json({ error: 'El cuerpo debe contener JSON válido.' });
   }
 
-  console.error('Error al procesar la solicitud:', error);
+  console.error('Error al procesar la solicitud:', {
+    code: error?.code,
+    detail: error?.detail,
+    message: error?.message,
+  });
   return res.status(500).json({ error: 'Error interno del servidor.' });
 });
 

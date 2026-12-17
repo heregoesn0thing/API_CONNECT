@@ -7,7 +7,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "migrate": "node src/migrate.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
